@@ -1,0 +1,7 @@
+{
+  "serveur": "smtp.gmail.com",
+  "port": 587,
+  "identifiant": "ton.adresse@gmail.com",
+  "mot_de_passe": "mot de passe d'application (16 caractères)",
+  "expediteur": "ton.adresse@gmail.com"
+}
