@@ -64,54 +64,6 @@ def _verifier(config, identifiant, code):
 
 
 def exiger_connexion():
-    """À appeler au début de l'appli : affiche la page de connexion tant que personne n'est connecté."""
-    if not FICHIER.exists():
-        st.error("La sécurité n'est pas configurée. Dans le terminal, lance : python setup_securite.py")
-        st.stop()
-
-    if st.session_state.get("connecte"):
-        with st.sidebar:
-            st.radio("🌐 Langue / Language", [i18n.LANGUE_FR, i18n.LANGUE_EN], key="langue", horizontal=True)
-            if st.button("Se déconnecter"):
-                langue = st.session_state.get("langue", i18n.LANGUE_FR)
-                st.session_state.clear()
-                st.session_state["langue"] = langue  # la langue choisie est gardée
-                st.rerun()
-        return
-
-    st.radio("🌐 Langue / Language", [i18n.LANGUE_FR, i18n.LANGUE_EN], key="langue", horizontal=True)
-    st.title("🍎 🥬 Servata Fructus")
-    st.subheader("🔒 Connexion")
-    st.write("Tape ton **identifiant** et le **code à 6 chiffres** affiché par ton application d'authentification. "
-             "Il n'y a pas de mot de passe : le code change toutes les 30 secondes.")
-    config = _lire()
-    reste = config.get("bloque_jusqua", 0) - time.time()
-    if reste > 0:
-        minutes = int(reste // 60) + 1
-        st.error(f"Trop d'essais ratés. Réessaie dans {minutes} minute(s).")
-        st.stop()
-
-    with st.form("connexion"):
-        identifiant = st.text_input("🍓 Identifiant", placeholder="ton identifiant")
-        code = st.text_input("🔑 Code à 6 chiffres", max_chars=6, placeholder="123456")
-        envoyer = st.form_submit_button("Se connecter")
-
-    if envoyer:
-        if _verifier(config, identifiant, code):
-            config["echecs"] = 0
-            config["series_blocage"] = 0
-            _ecrire(config)
-            st.session_state["connecte"] = True
-            st.rerun()
-        config["echecs"] = config.get("echecs", 0) + 1
-        if config["echecs"] >= MAX_ECHECS:
-            serie = config.get("series_blocage", 0)
-            duree = min(BLOCAGE_BASE_SEC * 2 ** serie, BLOCAGE_MAX_SEC)
-            config["echecs"] = 0
-            config["series_blocage"] = serie + 1
-            config["bloque_jusqua"] = time.time() + duree
-            st.error(f"Trop d'essais ratés : accès bloqué pendant {int(duree // 60)} minutes.")
-        else:
-            st.error("Identifiant ou code incorrect.")
-        _ecrire(config)
-    st.stop()
+    """Connexion désactivée : l'appli s'ouvre directement, avec le choix de la langue."""
+    with st.sidebar:
+        st.radio("🌐 Langue / Language", [i18n.LANGUE_FR, i18n.LANGUE_EN], key="langue", horizontal=True)
